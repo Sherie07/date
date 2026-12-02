@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Question 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe0eb, #fff0f5, #ffd6e5);
+    font-family: 'Trebuchet MS', sans-serif;
+    overflow: hidden;
+}
+
+.card {
+    background: rgba(255,255,255,0.85);
+    padding: 45px 30px;
+    border-radius: 30px;
+    text-align: center;
+    width: 90%;
+    max-width: 430px;
+    box-shadow: 0 10px 40px rgba(255,105,150,0.2);
+    position: relative;
+    z-index: 2;
+}
+
+.heart {
+    font-size: 65px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+
+h1 {
+    color: #e75480;
+    margin: 20px 0;
+    font-size: 28px;
+}
+
+p {
+    color: #9c6479;
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    position: relative;
+    min-height: 50px;
+}
+
+button {
+    padding: 13px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yes {
+    background: #ed6b98;
+    color: white;
+}
+
+#yes:hover {
+    transform: scale(1.1);
+    background: #e75480;
+}
+
+#no {
+    background: #f5dce5;
+    color: #b34e73;
+}
+
+#message {
+    display: none;
+    margin-top: 25px;
+    color: #e75480;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+.floating {
+    position: absolute;
+    bottom: -30px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="heart">💗</div>
+
+    <h1>Hey, My Love!</h1>
+
+    <p>
+        I have a little question for you... 🥺<br><br>
+        Will you go on a date with me? 🌷
+    </p>
+
+    <div class="buttons">
+        <button id="yes" onclick="sayYes()">YES! 💕</button>
+        <button id="no" onclick="moveNo()">NO 🙈</button>
+    </div>
+
+    <div id="message">
+        YAYYYYY! 🥹💗<br>
+        It's a date, baby!<br>
+        I can't wait to spend time with you! 
+    </div>
+
+</div>
+
+<script>
+
+function sayYes() {
+    document.querySelector("h1").innerHTML = "I LOVE YOU! 💗";
+    document.querySelector("p").style.display = "none";
+    document.querySelector(".buttons").style.display = "none";
+    document.getElementById("message").style.display = "block";
+}
+
+function moveNo() {
+    const no = document.getElementById("no");
+
+    no.style.position = "fixed";
+
+    no.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    no.style.top = Math.random() * (window.innerHeight - 60) + "px";
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "floating";
+    heart.innerHTML = ["💗", "💕", "💖", "🌸"][Math.floor(Math.random() * 4)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>
